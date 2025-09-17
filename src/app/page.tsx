@@ -1,103 +1,244 @@
-import Image from "next/image";
+// app/dashboard/page.tsx
+"use client";
 
-export default function Home() {
+import type { Athlete, Videot } from "@/types/dashboard";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+// import {
+//   BarChart3,
+//   Users,
+//   TrendingUp,
+//   MapPin,
+//   Activity,
+//   Trophy,
+//   AlertCircle,
+//   Download,
+//   Filter,
+//   Search,
+//   ChevronRight,
+//   Eye,
+//   CheckCircle,
+//   XCircle,
+//   Clock,
+//   Zap,
+//   Target,
+//   Medal,
+//   Flag,
+//   UserCheck,
+//   Video,
+//   Brain,
+//   Shield,
+//   Smartphone,
+//   Wifi,
+//   WifiOff,
+//   Globe,
+//   Calendar,
+//   ArrowUpRight,
+//   ArrowDownRight,
+// } from "lucide-react";
+// import {
+//   Card,
+//   CardContent,
+//   CardDescription,
+//   CardHeader,
+//   CardTitle,
+// } from "@/components/ui/card";
+// import { Button } from "@/components/ui/button";
+// import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+// import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+// import { Badge } from "@/components/ui/badge";
+// import { Progress } from "@/components/ui/progress";
+// import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+// import { ScrollArea } from "@/components/ui/scroll-area";
+// import { Separator } from "@/components/ui/separator";
+// import {
+//   DropdownMenu,
+//   DropdownMenuContent,
+//   DropdownMenuItem,
+//   DropdownMenuLabel,
+//   DropdownMenuSeparator,
+//   DropdownMenuTrigger,
+// } from "@/components/ui/dropdown-menu";
+// import {
+//   Dialog,
+//   DialogContent,
+//   DialogDescription,
+//   DialogHeader,
+//   DialogTitle,
+//   DialogTrigger,
+// } from "@/components/ui/dialog";
+// import { toast } from "sonner";
+// import { cn } from "@/lib/utils";
+import Sidebar from "@/components/dashboard/sidebar";
+import TopBar from "@/components/dashboard/topbar";
+import StatsOverview from "@/components/dashboard/stats-overview";
+import AthleteMap from "@/components/dashboard/athlete-map";
+import PerformanceAnalytics from "@/components/dashboard/performance-analytics";
+import RecentSubmissions from "@/components/dashboard/recent-submissions";
+import TalentPipeline from "@/components/dashboard/talent-pipeline";
+import AIInsights from "@/components/dashboard/ai-insights";
+import VideoReviewModal from "@/components/dashboard/video-review-modal";
+import AthleteProfileModal from "@/components/dashboard/athlete-profile-modal";
+import BenchmarkComparison from "@/components/dashboard/benchmark-comparison";
+import CheatDetectionAlerts from "@/components/dashboard/cheat-detection-alerts";
+import ExportReports from "@/components/dashboard/export-reports";
+
+export default function Dashboard() {
+  const [selectedView, setSelectedView] = useState("overview");
+  const [dateRange, setDateRange] = useState("7d");
+  const [selectedState, setSelectedState] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedAthlete, setSelectedAthlete] = useState<Athlete | null>(null);
+  const [selectedVideo, setSelectedVideo] = useState<Videot | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    // Simulate data loading
+    setTimeout(() => setIsLoading(false), 1500);
+  }, []);
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="flex h-screen bg-gradient-to-br from-orange-50 via-white to-green-50">
+      <Sidebar selectedView={selectedView} onViewChange={setSelectedView} />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <TopBar
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          dateRange={dateRange}
+          onDateRangeChange={setDateRange}
+        />
+
+        <main className="flex-1 overflow-y-auto p-6">
+          <AnimatePresence mode="wait">
+            {selectedView === "overview" && (
+              <motion.div
+                key="overview"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.3 }}
+                className="space-y-6"
+              >
+                <div className="flex items-center justify-between mb-6">
+                  <div>
+                    <h1 className="text-3xl font-bold bg-gradient-to-r from-orange-600 to-green-600 bg-clip-text text-transparent">
+                      Talent Assessment Dashboard
+                    </h1>
+                    <p className="text-gray-600 mt-1">
+                      Discover India&apos;s next sporting champions
+                    </p>
+                  </div>
+                  <div className="flex gap-3">
+                    <Select
+                      value={selectedState}
+                      onValueChange={setSelectedState}
+                    >
+                      <SelectTrigger className="w-[180px]">
+                        <SelectValue placeholder="Select State" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">All States</SelectItem>
+                        <SelectItem value="maharashtra">Maharashtra</SelectItem>
+                        <SelectItem value="karnataka">Karnataka</SelectItem>
+                        <SelectItem value="tamil-nadu">Tamil Nadu</SelectItem>
+                        <SelectItem value="delhi">Delhi</SelectItem>
+                        <SelectItem value="punjab">Punjab</SelectItem>
+                        <SelectItem value="haryana">Haryana</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <ExportReports />
+                  </div>
+                </div>
+
+                <StatsOverview dateRange={dateRange} />
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <AthleteMap selectedState={selectedState} />
+                  <PerformanceAnalytics />
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  <div className="lg:col-span-2">
+                    <RecentSubmissions
+                      onAthleteClick={setSelectedAthlete}
+                      onVideoClick={setSelectedVideo}
+                      searchQuery={searchQuery}
+                    />
+                  </div>
+                  <div>
+                    <AIInsights />
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {selectedView === "athletes" && (
+              <motion.div
+                key="athletes"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.3 }}
+                className="space-y-6"
+              >
+                <TalentPipeline
+                  searchQuery={searchQuery}
+                  selectedState={selectedState}
+                  onAthleteClick={setSelectedAthlete}
+                />
+              </motion.div>
+            )}
+
+            {selectedView === "analytics" && (
+              <motion.div
+                key="analytics"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.3 }}
+                className="space-y-6"
+              >
+                <BenchmarkComparison />
+              </motion.div>
+            )}
+
+            {selectedView === "security" && (
+              <motion.div
+                key="security"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.3 }}
+                className="space-y-6"
+              >
+                <CheatDetectionAlerts />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </main>
+      </div>
+
+      {selectedVideo && (
+        <VideoReviewModal
+          video={selectedVideo}
+          onClose={() => setSelectedVideo(null)}
+        />
+      )}
+
+      {selectedAthlete && (
+        <AthleteProfileModal
+          athlete={selectedAthlete}
+          onClose={() => setSelectedAthlete(null)}
+        />
+      )}
     </div>
   );
 }
